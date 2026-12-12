@@ -255,10 +255,9 @@ class TestServerlessClientIntegrationData:
         a = client.login(correct_login, correct_password)
         client.logout(a)
 
-        try:
+        with pytest.raises(OperationException) as exc_info:
             Client.deposit(a, delta_correct_deposit)
-        except OperationException as _:
-            pass
+        assert exc_info.value.response.code == OperationResponse.NOT_LOGGED
 
         a = client.login(correct_login, correct_password)
 
@@ -340,10 +339,9 @@ class TestServerlessClientIntegrationData:
         client = Client(self.auth_source, self.data_source)
         a = client.login(correct_login, correct_password)
         client.logout(a)
-        try:
+        with pytest.raises(OperationException) as exc_info:
             Client.deposit(a, delta_correct_deposit)
-        except OperationException as _:
-            pass
+        assert exc_info.value.response.code == exception_code
         a = client.login(correct_login, correct_password)
 
         # act
@@ -525,10 +523,9 @@ class TestServerlessClientIntegrationData:
         client = Client(self.auth_source, self.data_source)
         account = client.login(correct_login, correct_password)
         client.logout(account)
-        try:
+        with pytest.raises(OperationException) as exc_info:
             Client.withdraw(account, delta_withdraw)
-        except OperationException as _:
-            pass
+        assert exc_info.value.response.code == OperationResponse.NOT_LOGGED
         new_account = client.login(correct_login, correct_password)
 
         # act
